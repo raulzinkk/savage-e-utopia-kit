@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Utopia | Savage - Kit de Beats Exclusivo</title>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            /* Fundo gradiente escuro */
+            background: linear-gradient(135deg, #0c0c0c 0%, #1a1a2e 50%, #16213e 100%);
+            color: #fff;
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 10;
+        }
+        
+        header {
+            text-align: center;
+            padding: 40px 0 20px;
+        }
+        
+        .logo {
+            font-size: 3.5rem;
+            font-weight: 900;
+            background: linear-gradient(45deg, #ff4500, #ff8c00);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 10px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+        
+        .tagline {
+            font-size: 1.2rem;
+            color: #aaa;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+        
+        /* ESTILOS DAS ABAS (TABS) */
+        .tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 40px;
+            border-bottom: 2px solid #333;
+        }
+
+        .tab-button {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #ccc;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .tab-button:hover {
+            color: #ff8c00;
+        }
+
+        .tab-button.active {
+            color: #ff4500;
+            border-bottom: 3px solid #ff4500;
+            margin-bottom: -2px;
+        }
+        /* FIM DOS ESTILOS DAS ABAS */
+
+        .product-section {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 50px;
+            margin: 40px 0;
+            align-items: flex-start;
+        }
+        
+        .product-image {
+            flex: 1;
+            min-width: 300px;
+            max-width: 400px;
+            text-align: center;
+        }
+        
+        .album-cover-img {
+            width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.7);
+            border: 3px solid rgba(255, 69, 0, 0.5);
+        }
+
+        .demo-list {
+            list-style-type: none;
+            padding: 0;
+            margin-top: 20px;
+        }
+        .demo-list li {
+            background: rgba(30, 30, 46, 0.9);
+            padding: 10px 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            border-left: 4px solid #ff4500;
+        }
+        
+        .product-info {
+            flex: 1;
+            min-width: 300px;
+            max-width: 600px;
+        }
+        
+        .product-title {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: #ff4500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .description {
+            background: rgba(30, 30, 46, 0.7);
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            border-left: 5px solid #ff4500;
+        }
+        
+        .price-section {
+            text-align: center;
+            margin: 30px 0;
+            padding: 20px;
+            background: rgba(255, 69, 0, 0.1);
+            border-radius: 15px;
+            border: 1px solid rgba(255, 69, 0, 0.3);
+        }
+        
+        .price {
+            font-size: 3rem;
+            color: #ff4500;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        /* BOTÕES DE COMPRA (Utopia Kit) */
+        .buy-button {
+            display: block;
+            width: 100%;
+            max-width: 350px;
+            margin: 20px auto 10px auto;
+            padding: 18px 30px;
+            background: linear-gradient(45deg, #ff4500, #ff8c00);
+            color: white;
+            text-decoration: none;
+            text-align: center;
+            font-size: 1.3rem;
+            font-weight: bold;
+            border-radius: 50px;
+            text-transform: uppercase;
+            box-shadow: 0 5px 15px rgba(255, 69, 0, 0.4);
+        }
+        
+        .buy-button-secondary {
+            display: block;
+            width: 100%;
+            max-width: 350px;
+            margin: 10px auto 20px auto;
+            padding: 15px 30px;
+            background: #1a1a2e;
+            color: #ff4500;
+            text-decoration: none;
+            text-align: center;
+            font-size: 1rem;
+            font-weight: bold;
+            border: 2px solid #ff4500;
+            border-radius: 50px;
+            text-transform: uppercase;
+        }
+        /* FIM DOS ESTILOS DOS BOTÕES DE COMPRA */
+
+        /* ESTILO: EM BREVE DISPONÍVEL (Savage Kit) */
+        .soon-available {
+            display: block;
+            width: 100%;
+            max-width: 350px;
+            margin: 30px auto;
+            padding: 18px 30px;
+            background: #4CAF50; /* Verde chamativo (pode ser ajustado para a cor do Savage) */
+            color: white;
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            border-radius: 50px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.4);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 5px 15px rgba(76, 175, 80, 0.4); }
+            50% { transform: scale(1.03); box-shadow: 0 5px 20px rgba(76, 175, 80, 0.6); }
+            100% { transform: scale(1); box-shadow: 0 5px 15px rgba(76, 175, 80, 0.4); }
+        }
+        /* FIM DO NOVO ESTILO */
+
+        .guarantee {
+            text-align: center;
+            margin: 20px 0 40px;
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+        
+        .particle {
+            position: absolute;
+            background: rgba(255, 69, 0, 0.3);
+            border-radius: 50%;
+            animation: float 15s infinite linear;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0) translateX(0); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100vh) translateX(100px); opacity: 0; }
+        }
+        
+        @media (max-width: 768px) {
+            .product-section {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="particles" id="particles"></div>
+    
+    <div class="container">
+        <header>
+            <h1 class="logo">KITS DE BEATS</h1>
+            <p class="tagline">Selecione o kit abaixo para ver os detalhes:</p>
+        </header>
+
+        <div class="tabs">
+            <button class="tab-button active" data-target="utopia">Utopia Kit</button>
+            <button class="tab-button" data-target="savage">Savage Kit</button>
+        </div>
+        
+        <div id="utopia" class="tab-content active">
+            <section class="product-section">
+                <div class="product-image">
+                    <img src="capa_utopia.jpg" alt="Capa do Utopia Kit" class="album-cover-img">
+                    
+                    <h4 style="color: #ff8c00; text-align: center; margin: 20px 0 15px;">Demos (Loops) - Utopia Kit</h4>
+                    <ul class="demo-list">
+                        <li>Loop 1: "clams" (120 BPM - Em) por prodby.raulzin</li>
+                        <li>Loop 2: "STAR" (115 BPM - Am) por @Prod.OsilvA</li>
+                    </ul>
+                </div>
+                
+                <div class="product-info">
+                    <h2 class="product-title">Utopia Loop Kit</h2>
+                    
+                    <div class="description">
+                        <p>Mergulhe na atmosfera sonora de **Utopia**! Este kit de loops é perfeito para produtores que buscam a vibe *dark, atmosférica e *hard-hitting** de artistas como **Travis Scott** e **Don Toliver**.</p>
+                        <br>
+                        <p style="color: #ff8c00; font-weight: bold;">🎸 O QUE ESTÁ INCLUÍDO:</p>
+                        <ul style="list-style-type: none; padding-left: 0;">
+                            <li>✅ **10 loops** originais de alta qualidade.</li>
+                            <li>✅ **Key and BPM labeled** (Chave e BPM identificados).</li>
+                            <li>⚠️ **DIVISÃO 50/50 OBRIGATÓRIA** (Não é livre de royalties).</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="price-section">
+                        <div class="price">R$ 50,00</div>
+                        <p class="price-note" style="color:#aaa;">Pagamento único • Acesso imediato via download</p>
+                    </div>
+                    
+                    <a href="https://pay.hotmart.com/B102633597F" target="_blank" class="buy-button">Comprar Utopia Kit</a>
+                    <a href="#" target="_blank" class="buy-button-secondary">Ver detalhes do Kit</a>
+                    
+                    <p class="guarantee">Garantia de 7 dias ou seu dinheiro de volta</p>
+                </div>
+            </section>
+        </div>
+        
+        <div id="savage" class="tab-content" style="display:none;">
+            <section class="product-section">
+                <div class="product-image">
+                    <img src="capa_savage.jpg" alt="Capa do Savage Kit" class="album-cover-img" style="border-color: #00ced1;">
+                    
+                    <h4 style="color: #00ced1; text-align: center; margin: 20px 0 15px;">Demos (Loops) - Savage Kit</h4>
+                    <ul class="demo-list" style="border-left-color: #00ced1;">
+                        <li>Loop 1: "Savage Flow" (130 BPM - C#m)</li>
+                        <li>Loop 2: "Rage Mode" (145 BPM - F#m)</li>
+                    </ul>
+                </div>
+                
+                <div class="product-info">
+                    <h2 class="product-title" style="color: #00ced1;">Savage Loop Kit</h2>
+                    
+                    <div class="description" style="border-left-color: #00ced1;">
+                        <p>Libere o poder com o **Savage Kit**! Perfeito para beats agressivos, Trap sombrio e sons prontos para explodir nas paradas. Este kit é puro fogo!</p>
+                        <br>
+                        <p style="color: #00ced1; font-weight: bold;">🔥 O QUE ESTÁ INCLUÍDO:</p>
+                        <ul style="list-style-type: none; padding-left: 0;">
+                            <li>✅ **12 loops** de Melodia e Bateria.</li>
+                            <li>✅ **One-shots** exclusivos.</li>
+                            <li>✅ **Key and BPM labeled**.</li>
+                            <li>⚠️ **DIVISÃO 50/50 OBRIGATÓRIA**.</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="price-section" style="background: rgba(0, 206, 209, 0.1); border-color: rgba(0, 206, 209, 0.3);">
+                        <div class="price" style="color: #00ced1;">R$ 70,00</div>
+                        <p class="price-note" style="color:#aaa;">Preço de Lançamento</p>
+                    </div>
+                    
+                    <div class="soon-available" style="background: #00ced1; box-shadow: 0 5px 15px rgba(0, 206, 209, 0.4);">EM BREVE DISPONÍVEL</div>
+                    
+                    <p class="guarantee">Em breve com garantia total de 7 dias!</p>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // 1. Efeito de partículas no fundo
+            const particlesContainer = document.getElementById('particles');
+            const particlesCount = 30;
+            
+            function createParticles() {
+                for (let i = 0; i < particlesCount; i++) {
+                    const particle = document.createElement('div');
+                    particle.classList.add('particle');
+                    
+                    const size = Math.random() * 10 + 5;
+                    particle.style.width = `${size}px`;
+                    particle.style.height = `${size}px`;
+                    
+                    particle.style.left = `${Math.random() * 100}vw`;
+                    particle.style.top = `${Math.random() * 100}vh`;
+                    
+                    const duration = Math.random() * 10 + 10;
+                    particle.style.animationDuration = `${duration}s`;
+                    particle.style.animationDelay = `${Math.random() * 15}s`;
+                    
+                    particlesContainer.appendChild(particle);
+                }
+            }
+            createParticles();
+
+            // 2. Funcionalidade de Abas (Tabs)
+            const tabButtons = document.querySelectorAll('.tab-button');
+            const tabContents = document.querySelectorAll('.tab-content');
+
+            tabButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const targetId = button.getAttribute('data-target');
+
+                    // Remove 'active' de todos os botões e esconde todo o conteúdo
+                    tabButtons.forEach(btn => btn.classList.remove('active'));
+                    tabContents.forEach(content => content.style.display = 'none');
+
+                    // Adiciona 'active' ao botão clicado
+                    button.classList.add('active');
+
+                    // Exibe o conteúdo correspondente
+                    const targetContent = document.getElementById(targetId);
+                    if (targetContent) {
+                        targetContent.style.display = 'block';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
